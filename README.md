@@ -56,7 +56,47 @@
 ### Step 11:
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int main(void) {
+    float math, science, english;
+    float average;
+    const float eps = 1e-6f; /* Small epsilon for safe floating-point comparisons */
+    char grade;
+
+    printf("Enter marks for Math, Science, and English: ");
+    if (scanf("%f %f %f", &math, &science, &english) != 3) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    average = (math + science + english) / 3.0f;
+
+    /* Nested if-else using epsilon so boundary values are not misclassified */
+    if (average + eps >= 90.0f) {
+        grade = 'A';
+    } else {
+        if (average + eps >= 75.0f) {
+            grade = 'B';
+        } else {
+            if (average + eps >= 50.0f) {
+                grade = 'C';
+            } else {
+                grade = 'F';
+            }
+        }
+    }
+
+    printf("Average Marks: %.2f\n", average);
+    printf("Grade: %c\n", grade);
+
+    return 0;
+}
+```
 # Output:
+<img width="911" height="192" alt="image" src="https://github.com/user-attachments/assets/8bebd476-ef76-4204-bea1-124393f807a5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +128,24 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+```
+#include <stdio.h>
+
+int main(void) {
+    int number = 15;
+    int i;
+
+    for (i = 1; i <= 10; i++) {
+        int result = number * i;
+        printf("%d x %d = %d\n", number, i, result);
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="488" height="477" alt="image" src="https://github.com/user-attachments/assets/73e243f3-2735-4a4e-a6fc-4b9724c3b661" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +188,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    int i = 2;
+    int f = 0;
+
+    printf("Enter a number: ");
+    if (scanf("%d", &n) != 1) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    if (n <= 1) {
+        f = 1;
+    } else {
+        while (i <= n - 1) {
+            if (n % i == 0) {
+                f = 1;
+                break;
+            }
+            i++;
+        }
+    }
+
+    if (f == 0) {
+        printf("%d is a prime number.\n", n);
+    } else {
+        printf("%d is not a prime number.\n", n);
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="571" height="246" alt="image" src="https://github.com/user-attachments/assets/c8f49132-feb7-485a-8d49-267413b345d5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +273,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int main(void) {
+    int n;
+
+    printf("Enter n: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            if (i == 1 || i == n) {
+                /* Top row: 1..n; Bottom row: n..1 */
+                int val = (i == 1) ? j : (n - j + 1);
+                printf("%d", val);
+            } else if (j == i) {
+                /* Main diagonal */
+                printf("%d", i);
+            } else if (j == n - i + 1) {
+                /* Anti-diagonal (mirror value) */
+                printf("%d", n - i + 1);
+            } else {
+                printf(" ");
+            }
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="360" height="386" alt="image" src="https://github.com/user-attachments/assets/99ff9113-6cc3-4cc8-922b-b94914829ada" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +362,36 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+### program:
+```
+#include <stdio.h>
+
+int main(void) {
+    int n = 7;
+
+    for (int i = n + 1; i >= 1; i--) {
+        /* Increasing sequence from i up to n */
+        for (int j = i; j <= n; j++) {
+            printf("%d ", j);
+        }
+
+        /* Center zero */
+        printf("0");
+
+        /* Decreasing sequence from n down to i */
+        for (int j = n; j >= i; j--) {
+            printf(" %d", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
+### output:
+<img width="692" height="462" alt="image" src="https://github.com/user-attachments/assets/902bf35c-267e-49a3-b5ce-8fd88e5499ca" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
